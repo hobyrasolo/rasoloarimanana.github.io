@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rasoloarimanana Hoby Nirina — Environnement & Recherche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CSS VARIABLES — PALETTE BOTANIQUE MALGACHE
+   ============================================================ */
+:root {
+  --bg:          #f4ede0;
+  --bg-alt:      #ede4d3;
+  --surface:     #faf6ef;
+  --text:        #2c1e10;
+  --text-mid:    #5a4535;
+  --text-light:  #8b7260;
+  --green:       #2e5e2e;
+  --green-light: #4a8c48;
+  --green-pale:  #d4e8d2;
+  --amber:       #c07a22;
+  --amber-light: #e0a44a;
+  --amber-pale:  #f5e3c6;
+  --terra:       #7a3b22;
+  --terra-pale:  #edd8cc;
+  --border:      #c9bba8;
+  --border-light:#e0d8cc;
+  --shadow:      rgba(44,30,16,0.08);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Jost', Helvetica, sans-serif;
+  --font-mono:    'Space Mono', monospace;
+
+  --radius:  4px;
+  --radius-lg: 12px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--amber-pale); color: var(--terra); }
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ============================================================
+   GRAIN TEXTURE OVERLAY
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 64px;
+  background: rgba(244,237,224,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-light);
+  transition: box-shadow var(--transition);
+}
+.nav.scrolled { box-shadow: 0 2px 24px var(--shadow); }
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--green);
+}
+.nav-brand span {
+  color: var(--amber);
+  font-style: italic;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 100%;
+  height: 1px;
+  background: var(--amber);
+  transition: right var(--transition);
+}
+.nav-links a:hover { color: var(--green); }
+.nav-links a:hover::after { right: 0; }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 26px; height: 2px;
+  background: var(--text);
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu overlay */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 64px 0 0 0;
+  background: var(--surface);
+  z-index: 850;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  list-style: none;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.mobile-menu.open {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.05em;
+  transition: color var(--transition);
+}
+.mobile-menu a:hover { color: var(--green); }
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left panel */
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 9rem 4rem 5rem 5rem;
+  background: var(--bg);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 32px; height: 1px;
+  background: var(--amber);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+.hero-name .first { 
+  display: block;
+  color: var(--text-light);
+  font-size: 0.55em;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2rem;
+}
+.hero-name .last {
+  display: block;
+  color: var(--green);
+}
+.hero-name .given {
+  display: block;
+  color: var(--text);
+  font-style: italic;
+}
+
+.hero-title {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--text-mid);
+  line-height: 1.5;
+  margin-top: 1.5rem;
+  max-width: 400px;
+  border-left: 2px solid var(--amber-light);
+  padding-left: 1rem;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2.2rem;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.85rem;
+  border-radius: 2px;
+  border: 1px solid;
+}
+.badge-green { color: var(--green); border-color: var(--green); background: var(--green-pale); }
+.badge-amber { color: var(--terra); border-color: var(--amber-light); background: var(--amber-pale); }
+.badge-terra { color: var(--terra); border-color: var(--terra); background: var(--terra-pale); }
+
+.hero-scroll-hint {
+  margin-top: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--text-light);
+}
+.scroll-line {
+  width: 48px; height: 1px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 100%; height: 100%;
+  background: var(--amber);
+  animation: scrollLine 2s ease infinite;
+}
+@keyframes scrollLine {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Right panel */
+.hero-right {
+  background: var(--green);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Botanical SVG decoration */
+.botanical-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+}
+
+.hero-right-content {
+  position: relative;
+  z-index: 2;
+  padding: 4rem 3rem;
+  text-align: center;
+}
+
+.hero-stat-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.hero-stat {
+  text-align: left;
+}
+.hero-stat .number {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--amber-light);
+  line-height: 1;
+}
+.hero-stat .label {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.08em;
+  margin-top: 0.2rem;
+  text-transform: uppercase;
+}
+.hero-stat-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.12);
+}
+
+/* ============================================================
+   SECTION LAYOUT UTILITIES
+   ============================================================ */
+section { padding: 7rem 0; }
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--amber);
+  letter-spacing: 0.1em;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 300;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--green);
+}
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+.about { background: var(--surface); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--text);
+  margin-bottom: 2rem;
+}
+.about-lead strong { font-weight: 500; color: var(--green); }
+
+.about-text {
+  font-size: 0.92rem;
+  color: var(--text-mid);
+  line-height: 1.85;
+}
+.about-text p + p { margin-top: 1.2em; }
+
+.about-side { }
+.about-info-block {
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+.about-info-title {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-light);
+}
+.info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-bottom: 0.9rem;
+}
+.info-row:last-child { margin-bottom: 0; }
+.info-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+.info-value {
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.lang-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.lang-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+}
+.lang-name { font-weight: 500; }
+.lang-level {
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  color: var(--text-light);
+  letter-spacing: 0.08em;
+}
+.lang-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--border-light);
+  border-radius: 2px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+.lang-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.4,0,0.2,1);
+}
+.lang-bar-fill.animate { transform: scaleX(1); }
+
+/* ============================================================
+   RESEARCH / DOCTORAT SECTION
+   ============================================================ */
+.research { background: var(--bg); }
+
+.research-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.research-card {
+  background: var(--green);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.research-card::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.research-card::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -40px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+
+.research-card-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber-light);
+  margin-bottom: 1rem;
+}
+.research-card-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: white;
+  margin-bottom: 1.5rem;
+}
+.research-card-text {
+  font-size: 0.86rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.78);
+}
+
+.research-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+}
+.research-tag {
+  font-size: 0.66rem;
+  font-weight: 500;
+  padding: 0.3rem 0.7rem;
+  border-radius: 2px;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.publications-list { list-style: none; }
+.pub-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border-light);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.2rem;
+  align-items: start;
+}
+.pub-item:first-child { padding-top: 0; }
+.pub-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+  margin-top: 0.5rem;
+  flex-shrink: 0;
+}
+.pub-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 0.3rem;
+}
+.pub-meta {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   EXPERIENCE — TIMELINE
+   ============================================================ */
+.experience { background: var(--bg-alt); }
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 3.5rem 3rem;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.timeline-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -8px; top: 6px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 2px solid var(--border);
+  transition: border-color var(--transition), background var(--transition);
+}
+.timeline-item:hover .timeline-dot {
+  border-color: var(--amber);
+  background: var(--amber-pale);
+}
+
+.timeline-period {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.timeline-employer {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+.timeline-role {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--green);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.8rem;
+}
+.timeline-desc {
+  font-size: 0.86rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+}
+.timeline-country {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  color: var(--text-light);
+  letter-spacing: 0.1em;
+  margin-top: 0.6rem;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   EDUCATION SECTION
+   ============================================================ */
+.education { background: var(--surface); }
+
+.edu-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.edu-card {
+  background: var(--bg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.edu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px var(--shadow);
+}
+.edu-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+.edu-card:hover::after { transform: scaleX(1); }
+
+.edu-card:nth-child(2)::after { background: var(--amber); }
+.edu-card:nth-child(3)::after { background: var(--terra); }
+
+.edu-year {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--amber);
+  letter-spacing: 0.12em;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+}
+.edu-degree {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 0.5rem;
+}
+.edu-school {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+.edu-speciality {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+  border: 1px solid var(--green-pale);
+  background: var(--green-pale);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   SKILLS SECTION
+   ============================================================ */
+.skills { background: var(--bg); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem 5rem;
+}
+
+.skill-group-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1.1rem;
+}
+.skill-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.skill-name {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text);
+}
+.skill-pct {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-light);
+}
+.skill-track {
+  width: 100%;
+  height: 3px;
+  background: var(--border-light);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+.skill-fill.amber { background: var(--amber); }
+.skill-fill.animate { transform: scaleX(1); }
+
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.tool-tag {
+  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  padding: 0.35rem 0.7rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-mid);
+  transition: background var(--transition), color var(--transition);
+}
+.tool-tag:hover {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+/* ============================================================
+   CERTIFICATIONS
+   ============================================================ */
+.certifs-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.certif-card {
+  flex: 1;
+  min-width: 220px;
+  padding: 1.2rem 1.5rem;
+  background: var(--amber-pale);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.certif-icon {
+  width: 36px; height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.9rem;
+}
+.certif-text {}
+.certif-year {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--amber);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.certif-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* ============================================================
+   CONTACT SECTION
+   ============================================================ */
+.contact {
+  background: var(--green);
+  padding: 7rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.contact::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.contact::after {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+
+.contact .section-title,
+.contact .section-num { color: rgba(255,255,255,0.6); }
+.contact .section-title em { color: var(--amber-light); }
+.contact .section-line { background: rgba(255,255,255,0.12); }
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-weight: 300;
+  color: white;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+.contact-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.contact-item-icon {
+  width: 42px; height: 42px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+  color: var(--amber-light);
+  transition: background var(--transition);
+}
+.contact-item:hover .contact-item-icon {
+  background: rgba(255,255,255,0.1);
+}
+.contact-item-label {
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.contact-item-value {
+  font-size: 0.9rem;
+  color: white;
+  font-weight: 400;
+}
+
+/* Decorative quote */
+.contact-quote {
+  border-left: 2px solid var(--amber-light);
+  padding-left: 1.5rem;
+}
+.contact-quote blockquote {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+.contact-quote cite {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: #1c3b1b;
+  padding: 2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-copy {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.35);
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+}
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.5);
+  font-style: italic;
+}
+
+/* ============================================================
+   SCROLL ANIMATIONS
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 8rem 2rem 4rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .research-main { grid-template-columns: 1fr; gap: 2.5rem; }
+  .edu-cards { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  section { padding: 5rem 0; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  .hero-name { font-size: 2.5rem; }
+  .hero-left { padding: 7rem 1.5rem 3.5rem; }
+  .container { padding: 0 1.5rem; }
+
+  .section-header { flex-wrap: wrap; }
+  .section-line { display: none; }
+
+  .timeline { padding-left: 1.5rem; }
+  .timeline-item { padding-left: 2rem; }
+
+  footer { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .edu-cards { grid-template-columns: 1fr; }
+  .certifs-row { flex-direction: column; }
+  .hero-badges { flex-wrap: wrap; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="nav" id="navbar">
+  <div class="nav-brand">H.N. <span>Rasoloarimanana</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#research">Recherche</a></li>
+    <li><a href="#experience">Parcours</a></li>
+    <li><a href="#education">Formation</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<ul class="mobile-menu" id="mobileMenu">
+  <li><a href="#about" class="mobile-link">Profil</a></li>
+  <li><a href="#research" class="mobile-link">Recherche</a></li>
+  <li><a href="#experience" class="mobile-link">Parcours</a></li>
+  <li><a href="#education" class="mobile-link">Formation</a></li>
+  <li><a href="#skills" class="mobile-link">Compétences</a></li>
+  <li><a href="#contact" class="mobile-link">Contact</a></li>
+</ul>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Environnement · Recherche · Conservation</p>
+    <h1 class="hero-name">
+      <span class="first">Rasoloarimanana</span>
+      <span class="last">Hoby Nirina</span>
+    </h1>
+    <p class="hero-title">
+      Spécialiste en Sauvegarde Environnementale &amp; Doctorante-chercheure<br>
+      École Doctorale GRND — Université d'Antananarivo
+    </p>
+    <div class="hero-badges">
+      <span class="badge badge-green">Aires Protégées</span>
+      <span class="badge badge-amber">Finance Biodiversité</span>
+      <span class="badge badge-terra">Ingénieure Agronome</span>
+    </div>
+    <div class="hero-scroll-hint">
+      <span class="scroll-line"></span>
+      <span>Défiler pour découvrir</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- Botanical SVG decoration -->
+    <svg class="botanical-bg" viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Fern-like fronds -->
+      <path d="M300 700 C300 700 200 550 180 400 C160 250 240 200 300 100" stroke="white" stroke-width="1.5" fill="none"/>
+      <path d="M300 700 C300 700 400 550 420 400 C440 250 360 200 300 100" stroke="white" stroke-width="1.5" fill="none"/>
+      <!-- Leaves left -->
+      <path d="M220 520 C190 490 160 480 140 460" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M200 470 C165 445 140 435 120 415" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M210 420 C185 400 165 385 145 360" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M230 370 C210 350 200 330 185 305" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M250 330 C235 315 225 295 220 270" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M265 285 C255 268 252 250 255 228" stroke="white" stroke-width="1" fill="none"/>
+      <!-- Leaves right -->
+      <path d="M380 520 C410 490 440 480 460 460" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M400 470 C435 445 460 435 480 415" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M390 420 C415 400 435 385 455 360" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M370 370 C390 350 400 330 415 305" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M350 330 C365 315 375 295 380 270" stroke="white" stroke-width="1" fill="none"/>
+      <path d="M335 285 C345 268 348 250 345 228" stroke="white" stroke-width="1" fill="none"/>
+      <!-- Small botanical circles -->
+      <circle cx="300" cy="100" r="6" fill="white" opacity="0.3"/>
+      <circle cx="300" cy="200" r="3" fill="white" opacity="0.2"/>
+      <circle cx="300" cy="300" r="3" fill="white" opacity="0.2"/>
+      <!-- Scattered dots -->
+      <circle cx="150" cy="600" r="2" fill="white" opacity="0.2"/>
+      <circle cx="450" cy="600" r="2" fill="white" opacity="0.2"/>
+      <circle cx="120" cy="500" r="2" fill="white" opacity="0.15"/>
+      <circle cx="480" cy="500" r="2" fill="white" opacity="0.15"/>
+    </svg>
+
+    <div class="hero-right-content">
+      <ul class="hero-stat-list">
+        <li class="hero-stat">
+          <div class="number">10+</div>
+          <div class="label">Années d'expérience</div>
+        </li>
+        <li class="hero-stat-divider"></li>
+        <li class="hero-stat">
+          <div class="number">2</div>
+          <div class="label">Articles scientifiques en cours</div>
+        </li>
+        <li class="hero-stat-divider"></li>
+        <li class="hero-stat">
+          <div class="number">PhD</div>
+          <div class="label">Doctorante — Année II</div>
+        </li>
+        <li class="hero-stat-divider"></li>
+        <li class="hero-stat">
+          <div class="number">3</div>
+          <div class="label">Langues maîtrisées</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Profil <em>professionnel</em></h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="about-grid">
+      <div>
+        <p class="about-lead reveal">
+          Ingénieure agronome et chercheuse spécialisée en <strong>sauvegarde environnementale</strong>, 
+          Hoby Nirina articule expertise de terrain, rigueur scientifique et vision stratégique 
+          au service de la conservation de la biodiversité malgache.
+        </p>
+        <div class="about-text reveal reveal-delay-1">
+          <p>
+            Doctorante en deuxième année à l'École Doctorale de Gestion des Ressources Naturelles et 
+            Développement (GRND) de l'Université d'Antananarivo, ses travaux de thèse portent sur 
+            l'évaluation des risques et incertitudes liés au financement durable des aires protégées 
+            à Madagascar. Ce programme de recherche mobilise des approches bayésiennes d'analyse 
+            d'incertitude ainsi que des instruments innovants de finance biodiversité.
+          </p>
+          <p>
+            Son parcours pluridisciplinaire — du Département Environnement de l'Université Senghor d'Alexandrie - Egypte 
+			au site Ramsar 
+            de Torotorofotsy, en passant par le projet minier Ambatovy — lui confère une capacité 
+            rare à opérer à l'interface de la recherche académique, de l'analyse d'impact 
+            environnemental et de la concertation avec les parties prenantes.
+          </p>
+          <p>
+            Résidant à Antananarivo, Madagascar, elle conjugue ses activités académiques à une 
+            expérience de gestion opérationnelle, consolidant des compétences de leadership, de 
+            planification budgétaire et de coordination d'équipe.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-side">
+        <div class="about-info-block reveal reveal-delay-2">
+          <div class="about-info-title">Coordonnées</div>
+          <div class="info-row">
+            <span class="info-label">Localisation</span>
+            <span class="info-value">Lot II A 129 KZ Nanisana, Antananarivo 101, Madagascar</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Nationalité</span>
+            <span class="info-value">Malagasy</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Téléphone</span>
+            <span class="info-value">+261 34 72 277 87</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Courriel</span>
+            <span class="info-value">hobynirina118@gmail.com</span>
+          </div>
+        </div>
+
+        <div class="about-info-block reveal reveal-delay-3">
+          <div class="about-info-title">Langues pratiquées</div>
+          <div class="lang-pills">
+            <div class="lang-pill">
+              <span class="lang-name">Français</span>
+              <span class="lang-level">Langue de travail</span>
+            </div>
+            <div class="lang-bar"><div class="lang-bar-fill" data-width="0.95"></div></div>
+            <div class="lang-pill">
+              <span class="lang-name">Malagasy</span>
+              <span class="lang-level">Langue maternelle</span>
+            </div>
+            <div class="lang-bar"><div class="lang-bar-fill" data-width="1.0"></div></div>
+            <div class="lang-pill">
+              <span class="lang-name">Anglais</span>
+              <span class="lang-level">Langue secondaire</span>
+            </div>
+            <div class="lang-bar"><div class="lang-bar-fill" data-width="0.72"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RESEARCH
+     ============================================================ -->
+<section class="research" id="research">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Recherche & <em>Publications</em></h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="research-main">
+      <div class="research-card reveal">
+        <div class="research-card-eyebrow">Thèse de doctorat · En cours · Année II</div>
+        <h3 class="research-card-title">
+          Évaluation des risques et incertitudes liés au financement durable des aires protégées à Madagascar
+        </h3>
+        <p class="research-card-text">
+          Cette recherche mobilise des approches d'inférence bayésienne pour quantifier les incertitudes 
+          structurelles qui affectent les flux financiers dédiés à la conservation. Elle s'inscrit dans un 
+          partenariat avec la Fondation des Aires Protégées de Madagascar (FAPBM) et vise à formuler 
+          des recommandations opérationnelles pour la gouvernance environnementale durable.
+        </p>
+        <div class="research-card-tags">
+          <span class="research-tag">Finance biodiversité</span>
+          <span class="research-tag">Analyse bayésienne</span>
+          <span class="research-tag">Aires protégées</span>
+          <span class="research-tag">Gouvernance</span>
+          <span class="research-tag">FAPBM</span>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <h3 style="font-family: var(--font-display); font-size:1.1rem; font-weight:500; color:var(--text); margin-bottom:1.5rem;">
+          Productions scientifiques &amp; livrables académiques
+        </h3>
+        <ul class="publications-list">
+          <li class="pub-item">
+            <span class="pub-dot"></span>
+            <div>
+              <div class="pub-title">Financement durable des aires protégées à Madagascar : évaluation bayésienne de l'incertitude des financements</div>
+              <div class="pub-meta">Article scientifique · En préparation · 2025</div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-dot"></span>
+            <div>
+              <div class="pub-title">Finance biodiversité et Lemurs Bond — application au cas malgache</div>
+              <div class="pub-meta">Article scientifique · En collaboration FAPBM · 2025</div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-dot"></span>
+            <div>
+              <div class="pub-title">Risques et incertitudes liés au financement des aires protégées de Madagascar</div>
+              <div class="pub-meta">Mémoire de Master · Université Senghor, Alexandrie · 2013</div>
+            </div>
+          </li>
+          <li class="pub-item">
+            <span class="pub-dot"></span>
+            <div>
+              <div class="pub-title">Recadrage consensuel du Plan d'Aménagement et de Gestion du Site Ramsar de Torotorofotsy</div>
+              <div class="pub-meta">Mémoire d'Ingéniorat · ESSA, Univ. d'Antananarivo · 2014</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERIENCE — TIMELINE
+     ============================================================ -->
+<section class="experience" id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Parcours <em>professionnel</em></h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Février 2025 — Présent</div>
+        <div class="timeline-employer">Université d'Antananarivo — École Doctorale GRND</div>
+        <div class="timeline-role">Doctorante-chercheure en sciences agro-économiques</div>
+        <div class="timeline-desc">
+          Recherche appliquée sur le financement durable des aires protégées, l'analyse des risques 
+          environnementaux et la finance biodiversité. Rédaction de productions scientifiques mobilisant 
+          des données institutionnelles, budgétaires et environnementales, avec formulation de 
+          recommandations pour la gouvernance environnementale. Direction scientifique : Professeur Romaine Ramananarivo.
+        </div>
+        <div class="timeline-country">🇲🇬 Madagascar</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Janvier 2020 — Présent</div>
+        <div class="timeline-employer">Restaurant Avara-Patana, Antananarivo</div>
+        <div class="timeline-role">Gérante &amp; Propriétaire</div>
+        <div class="timeline-desc">
+          Gestion d'activités et administration opérationnelle : planification, suivi budgétaire, 
+          contrôle de stocks, coordination d'équipe et respect des règles d'hygiène. 
+          Cette expérience consolide des compétences d'organisation, de responsabilité opérationnelle 
+          et de travail sous contrainte.
+        </div>
+        <div class="timeline-country">🇲🇬 Madagascar</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Janvier 2018 — Décembre 2019</div>
+        <div class="timeline-employer">Société Ambatovy — Département Environnement</div>
+        <div class="timeline-role">Consultante environnementaliste</div>
+        <div class="timeline-desc">
+          Analyse de l'impact environnemental des activités du projet sur le site Ramsar Torotorofotsy. 
+          Conduite de consultations avec les parties prenantes, identification des risques et formulation 
+          de recommandations de gestion durable d'un site à forte valeur de biodiversité (Moramanga).
+          Référence : Mme Baholy Ramahavalisoa.
+        </div>
+        <div class="timeline-country">🇲🇬 Madagascar</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Juin 2017 — Décembre 2017</div>
+        <div class="timeline-employer">Planète Urgence Madagascar</div>
+        <div class="timeline-role">Chargée de mission</div>
+        <div class="timeline-desc">
+          Planification des activités opérationnelles, gestion des dossiers et correspondances, 
+          coordination avec les partenaires, organisation logistique et financière des missions, 
+          et élaboration de rapports périodiques de suivi.
+        </div>
+        <div class="timeline-country">🇲🇬 Madagascar</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Septembre 2016 — Septembre 2017</div>
+        <div class="timeline-employer">Lycée Technique Agricole Professionnel Alarobia Ambatomanga</div>
+        <div class="timeline-role">Enseignante vacataire</div>
+        <div class="timeline-desc">
+          Conduite de cours théoriques et pratiques en production végétale et animale, encadrement 
+          d'élèves, organisation de travaux pratiques et supervision d'activités de terrain. 
+          Renforcement des capacités de communication, de vulgarisation et de transmission technique.
+        </div>
+        <div class="timeline-country">🇲🇬 Madagascar</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">Juillet 2013 — Décembre 2015</div>
+        <div class="timeline-employer">ESSA — Université d'Antananarivo</div>
+        <div class="timeline-role">Chercheure junior — Site Ramsar Torotorofotsy (Projet Dynatec–Ambatovy)</div>
+        <div class="timeline-desc">
+          Diagnostic participatif, mise à jour du Plan d'Aménagement et de Gestion du site Ramsar 
+          Torotorofotsy, et proposition de scénarios de financement durable pour la conservation. 
+          Direction scientifique : Professeur Romaine Ramananarivo.
+        </div>
+        <div class="timeline-country">🇲🇬 Madagascar</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EDUCATION
+     ============================================================ -->
+<section class="education" id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Formation <em>académique</em></h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="edu-cards">
+      <div class="edu-card reveal">
+        <div class="edu-year">2025 — En cours</div>
+        <div class="edu-degree">Doctorat en sciences agro-économiques</div>
+        <div class="edu-school">École Doctorale GRND — Gestion des Ressources Naturelles et Développement<br>Université d'Antananarivo</div>
+        <span class="edu-speciality">Financement durable · Aires protégées</span>
+      </div>
+
+      <div class="edu-card reveal reveal-delay-1">
+        <div class="edu-year">2012 — 2013</div>
+        <div class="edu-degree">Master en Développement</div>
+        <div class="edu-school">Université Senghor d'Alexandrie<br>Égypte</div>
+        <span class="edu-speciality">Gestion des Aires Protégées</span>
+      </div>
+
+      <div class="edu-card reveal reveal-delay-2">
+        <div class="edu-year">2008 — 2014</div>
+        <div class="edu-degree">Ingéniorat en Agronomie</div>
+        <div class="edu-school">École Supérieure des Sciences Agronomiques (ESSA)<br>Université d'Antananarivo</div>
+        <span class="edu-speciality">Agro-management</span>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div style="margin-top: 3.5rem;">
+      <h3 class="reveal" style="font-family: var(--font-mono); font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--amber); margin-bottom:0.5rem;">
+        Certifications & Formations complémentaires
+      </h3>
+      <div class="certifs-row reveal reveal-delay-1">
+        <div class="certif-card">
+          <div class="certif-icon">📋</div>
+          <div class="certif-text">
+            <div class="certif-year">2017</div>
+            <div class="certif-name">Formation en planification, suivi-évaluation — Cabinet ACOR</div>
+          </div>
+        </div>
+        <div class="certif-card">
+          <div class="certif-icon">🌐</div>
+          <div class="certif-text">
+            <div class="certif-year">2011</div>
+            <div class="certif-name">First Certificate en langue anglaise — CNELA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS
+     ============================================================ -->
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Compétences & <em>Qualifications</em></h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="skills-grid">
+      <!-- Bloc 1 -->
+      <div class="reveal">
+        <div class="skill-group-title">Expertise technique environnementale</div>
+        <div class="skill-item">
+          <div class="skill-name-row">
+            <span class="skill-name">Analyse d'impact environnemental</span>
+            <span class="skill-pct">90%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" data-pct="0.90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">
+            <span class="skill-name">Finance biodiversité &amp; aires protégées</span>
+            <span class="skill-pct">88%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" data-pct="0.88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">
+            <span class="skill-name">Diagnostic participatif</span>
+            <span class="skill-pct">85%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" data-pct="0.85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">
+            <span class="skill-name">Plans d'aménagement et de gestion (PAG)</span>
+            <span class="skill-pct">82%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill" data-pct="0.82"></div></div>
+        </div>
+      </div>
+
+      <!-- Bloc 2 -->
+      <div class="reveal reveal-delay-1">
+        <div class="skill-group-title">Recherche &amp; Méthodes scientifiques</div>
+        <div class="skill-item">
+          <div class="skill-name-row">
+            <span class="skill-name">Rédaction académique &amp; rapportage</span>
+            <span class="skill-pct">92%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill amber" data-pct="0.92"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">
+            <span class="skill-name">Analyse quantitative des données</span>
+            <span class="skill-pct">80%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill amber" data-pct="0.80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">
+            <span class="skill-name">Planification, suivi &amp; évaluation</span>
+            <span class="skill-pct">88%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill amber" data-pct="0.88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name-row">
+            <span class="skill-name">Consultation parties prenantes</span>
+            <span class="skill-pct">87%</span>
+          </div>
+          <div class="skill-track"><div class="skill-fill amber" data-pct="0.87"></div></div>
+        </div>
+      </div>
+
+      <!-- Bloc 3 -->
+      <div class="reveal reveal-delay-2">
+        <div class="skill-group-title">Outils informatiques</div>
+        <div class="tool-tags">
+          <span class="tool-tag">Microsoft Word</span>
+          <span class="tool-tag">Excel</span>
+          <span class="tool-tag">PowerPoint</span>
+          <span class="tool-tag">XLSTAT</span>
+          <span class="tool-tag">SPSS</span>
+          <span class="tool-tag">MapInfo</span>
+        </div>
+      </div>
+
+      <!-- Bloc 4 -->
+      <div class="reveal reveal-delay-3">
+        <div class="skill-group-title">Domaines d'intervention</div>
+        <div class="tool-tags">
+          <span class="tool-tag">Site Ramsar</span>
+          <span class="tool-tag">Biodiversité</span>
+          <span class="tool-tag">Conservation</span>
+          <span class="tool-tag">Agro-management</span>
+          <span class="tool-tag">Lemurs Bond</span>
+          <span class="tool-tag">FAPBM</span>
+          <span class="tool-tag">Financement durable</span>
+          <span class="tool-tag">Gouvernance environnementale</span>
+          <span class="tool-tag">Gestion opérationnelle</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Entrer en <em>contact</em></h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="contact-inner">
+      <div>
+        <p class="contact-lead reveal">
+          Disponible pour des missions de conseil environnemental, des collaborations scientifiques 
+          ou des opportunités de recherche liées à la conservation et au financement durable.
+        </p>
+        <ul class="contact-items reveal reveal-delay-1">
+          <li class="contact-item">
+            <div class="contact-item-icon">✉</div>
+            <div>
+              <div class="contact-item-label">Courriel</div>
+              <div class="contact-item-value">
+                <a href="mailto:hobynirina118@gmail.com" style="color:white; text-decoration:underline; text-decoration-color:rgba(255,255,255,0.25);">
+                  hobynirina118@gmail.com
+                </a>
+              </div>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="contact-item-icon">☎</div>
+            <div>
+              <div class="contact-item-label">Téléphone</div>
+              <div class="contact-item-value">+261 34 72 277 87</div>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Adresse</div>
+              <div class="contact-item-value">Lot II A 129 KZ Nanisana<br>Antananarivo 101, Madagascar</div>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="contact-item-icon">🏛</div>
+            <div>
+              <div class="contact-item-label">Institution</div>
+              <div class="contact-item-value">École Doctorale GRND<br>Université d'Antananarivo</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="contact-quote reveal reveal-delay-2">
+        <blockquote>
+          « La conservation n'est pas seulement une question d'écologie — 
+          c'est une équation de financement, de gouvernance et de confiance. »
+        </blockquote>
+        <cite>— Hoby Nirina Rasoloarimanana, Doctorante GRND</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-copy">
+    © 2025 Rasoloarimanana Hoby Nirina — Tous droits réservés
+  </div>
+  <div class="footer-brand">Environnement · Recherche · Conservation</div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ---- Nav scroll effect ---- */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  /* ---- Hamburger menu ---- */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = hamburger.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    if (isOpen) {
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    } else {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
+  /* Close mobile menu on link click */
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ---- Intersection Observer — reveal & animations ---- */
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .timeline-item').forEach(el => {
+    revealObserver.observe(el);
+  });
+
+  /* ---- Language bar animations ---- */
+  const langObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.lang-bar-fill').forEach(fill => {
+          const w = fill.dataset.width;
+          fill.style.transform = `scaleX(${w})`;
+          fill.classList.add('animate');
+        });
+        langObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.about-side').forEach(el => langObserver.observe(el));
+
+  /* ---- Skill bar animations ---- */
+  const skillObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-fill').forEach((fill, i) => {
+          setTimeout(() => {
+            fill.style.transform = `scaleX(${fill.dataset.pct})`;
+            fill.classList.add('animate');
+          }, i * 100);
+        });
+        skillObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.skills-grid > div').forEach(el => skillObserver.observe(el));
+
+  /* ---- Active nav link on scroll ---- */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const activeObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.style.color = '';
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.style.color = 'var(--green)';
+          }
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => activeObserver.observe(s));
+
+})();
+</script>
+
+</body>
+</html>
