@@ -1,0 +1,53 @@
+title: "Rasoloarimanana Hoby Nirina"
+name: "Rasoloarimanana Hoby Nirina"
+description: "Spécialiste en sauvegarde environnementale et doctorante-chercheure"
+url: "https://hobyrasolo.github.io"
+baseurl: ""
+repository: "hobyrasolo/hobyrasolo.github.io"
+locale: "fr-FR"
+timezone: "Indian/Antananarivo"
+
+author:
+  name: "Rasoloarimanana Hoby Nirina"
+  role: "Spécialiste en Sauvegarde Environnementale & Doctorante-chercheure"
+  affiliation: "École Doctorale GRND — Université d’Antananarivo"
+  location: "Madagascar"
+  avatar: "/assets/images/profile-placeholder.svg"
+  email: ""
+  orcid: ""
+  google_scholar: ""
+  researchgate: ""
+  github: "hobyrasolo"
+  linkedin: ""
+
+collections:
+  publications:
+    output: true
+    permalink: /publications/:name/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: publications
+    values:
+      layout: publication
+
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

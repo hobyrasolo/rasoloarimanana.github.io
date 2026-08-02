@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="nav container">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      Hoby <span>Rasoloarimanana</span>
+    </a>
+    <button class="menu-button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Navigation principale">
+      {% for item in site.data.navigation.main %}
+        <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

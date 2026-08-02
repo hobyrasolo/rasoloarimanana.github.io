@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <strong>{{ site.author.name }}</strong>
+      <p>{{ site.author.role }}</p>
+    </div>
+    <div class="footer-links">
+      {% if site.author.github != "" %}<a href="https://github.com/{{ site.author.github }}">GitHub</a>{% endif %}
+      {% if site.author.orcid != "" %}<a href="https://orcid.org/{{ site.author.orcid }}">ORCID</a>{% endif %}
+      {% if site.author.google_scholar != "" %}<a href="{{ site.author.google_scholar }}">Google Scholar</a>{% endif %}
+    </div>
+  </div>
+  <div class="container copyright">© {{ "now" | date: "%Y" }} {{ site.author.name }} · Site propulsé par Jekyll.</div>
+</footer>

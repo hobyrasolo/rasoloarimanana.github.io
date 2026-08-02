@@ -1,0 +1,13 @@
+main:
+  - title: "Accueil"
+    url: "/"
+  - title: "À propos"
+    url: "/about/"
+  - title: "Recherche"
+    url: "/research/"
+  - title: "Publications"
+    url: "/publications/"
+  - title: "Parcours"
+    url: "/experience/"
+  - title: "Contact"
+    url: "/contact/"

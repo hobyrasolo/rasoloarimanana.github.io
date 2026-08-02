@@ -1,0 +1,9 @@
+---
+layout: page
+---
+<p class="pub-meta">{{ page.year }} · {{ page.status }}</p>
+{% if page.authors %}<p><strong>Auteur(s) :</strong> {{ page.authors }}</p>{% endif %}
+{% if page.venue %}<p><strong>Revue / support :</strong> {{ page.venue }}</p>{% endif %}
+{% if page.abstract %}<h2>Résumé</h2><p>{{ page.abstract }}</p>{% endif %}
+{% if page.doi %}<p><a class="button" href="https://doi.org/{{ page.doi }}">Accéder au DOI</a></p>{% endif %}
+{{ content }}
